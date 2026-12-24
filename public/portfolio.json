@@ -1,9 +1,9 @@
 {
-    "skills" : [{"skill": "HTML"}, 
-                {"skill": "CSS"}, 
-                {"skill": "JavaScript"}, 
-                {"skill": "TypeScript"}, 
-                {"skill": "React", "description": "JSX, TSX"}],
+    "skills" : [{"name": "HTML", "description" : "Structure and meaning"}, 
+                {"name": "CSS", "description" : "Style and layout"}, 
+                {"name": "JavaScript", "description" : "Interaction and behavior"}, 
+                {"name": "TypeScript", "description" : "Catching bugs before they run"}, 
+                {"name": "React", "description": "Reusable UI components with JSX & TSX"}],
     "projects" : [
         {"name": "Gaming Gallery",
         "description": "A frontend Web Application that provides free games to play and hints for popular games such as Wordle. Uses React, TypeScript and TSX, and CSS",

@@ -1,6 +1,6 @@
 export interface Skill
 {
-    skill: String;
+    name: String;
     description?: String;
 }
 export interface Project
