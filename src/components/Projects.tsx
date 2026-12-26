@@ -30,16 +30,16 @@ function Projects(){
 
     return(
         <>
-        <h2>My Projects</h2>
-        {error ? <p>{error}</p>: <>
-            <div className = "projects-grid">
-                {projects?.map((project: Project) => (
-                    <ProjectCard name = {project.name} description = {project.description} github = {project.github} site = {project.site}/>
-                ))}
-            </div>
-        </>
-        }
-        
+        <div className = "projects">
+            <h1>My Projects</h1>
+            {error ? <p>{error}</p>: <>
+                <div className = "project-grid">
+                    {projects?.map((project: Project) => (
+                        <ProjectCard name = {project.name} description = {project.description} github = {project.github} site = {project.site}/>
+                    ))}
+                </div>
+            </>}
+        </div>
         </>
     )
 }

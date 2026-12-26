@@ -6,7 +6,7 @@
                 {"name": "React", "description": "Reusable UI components with JSX & TSX"}],
     "projects" : [
         {"name": "Gaming Gallery",
-        "description": "A frontend Web Application that provides free games to play and hints for popular games such as Wordle. Uses React, TypeScript and TSX, and CSS",
+        "description": "(Group) A frontend Web Application that provides free games to play and hints for popular games such as Wordle. Uses React, TypeScript and TSX, and CSS",
         "github": "https://github.com/martina-lipczyk/blueprint-project",
         "site": "https://blueprint-project-tau.vercel.app/"
         }

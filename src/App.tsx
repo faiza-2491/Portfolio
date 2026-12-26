@@ -11,8 +11,8 @@ function App() {
       <BrowserRouter>
         <nav>
           <ul>
-            <li><Link to = "/">Home</Link></li>
-            <li><Link to = "/projects">Projects</Link></li>
+            <li><Link to = "/">HOME</Link></li>
+            <li><Link to = "/projects">PROJECTS</Link></li>
           </ul>
         </nav>
         <Routes>

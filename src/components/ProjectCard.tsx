@@ -5,7 +5,7 @@ function ProjectCard({name, description, github, site}:Project)
     // make a href links have the appearance of buttons
     return (
         <>
-        <div>
+        <div className = "project">
             <h2>{name}</h2>
             <p>{description}</p>
             <div>
