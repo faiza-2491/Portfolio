@@ -5,6 +5,7 @@ import SkillCard from "./SkillCard";
 function Home(){
     const [skills, setSkills] = useState<Skill[] | null>(null);
     const [error, setError] = useState<string | null>(null);
+    const [isDark, setIsDark] = useState(false);
     
     // load project data from portfolio.json when coming to projects page
     useEffect(() => {
@@ -27,15 +28,26 @@ function Home(){
         return () => {ignore = true};
     }, [])
 
+
+    // dark mode change
+    useEffect(() => {
+        document.body.classList.toggle("dark");
+    }, [isDark])
+
+    function onClick(){
+        setIsDark(!isDark);
+    }
+
     return(
         <>
             <div className = "home">
                 <div className = "header">
                     <h1>Welcome!</h1>
+                    <button onClick={onClick}>{isDark ? "Light" : "Dark"} Mode</button>
                 </div>
                 <div className = "about">
                     <h2>About</h2>
-                    <p>My name is Faiza Syed Rafi. I am a sophmore at Rutgers University majoring in Computer Science. I started learning about building acessible and responive website through Rutgers Blueprint and am continuing to grow and further my skills in frontend development. I hope to also begin learning more about and furthering skills in backend development as well! I am interested in learning how to build websites, apps, and deploying real-world projects, and learning more AI and how to use it efficently in today's world.</p>
+                    <p>Hi! My name is Faiza Syed Rafi. I am a sophmore at Rutgers University majoring in Computer Science. I started learning about building acessible and responive website through Rutgers Blueprint and am continuing to grow and further my skills in frontend development. I hope to also begin learning more about and furthering skills in backend development as well! I am interested in learning how to build websites, apps, and deploying real-world projects, and learning more AI and how to use it efficently in today's world.</p>
                 </div>
                 <div className = "skills">
                     <h2>Skills</h2>
