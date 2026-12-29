@@ -10,5 +10,9 @@
         "github": "https://github.com/martina-lipczyk/blueprint-project",
         "site": "https://blueprint-project-tau.vercel.app/"
         }
-    ]
+    ],
+    "contact" : {
+        "linkedIn" : "www.linkedin.com/in/faiza-syed-rafi-782652431",
+        "email" : "faizamoid10@gmail.com"
+    }
 }

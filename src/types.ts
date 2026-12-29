@@ -10,8 +10,12 @@ export interface Project
     github: string;
     site: string;
 }
-
+export interface Contact {
+    linkedIn: string;
+    email: String;
+}
 export interface Portfolio{
     skills: Skill[];
     projects: Project[];
+    contact: Contact;
 }

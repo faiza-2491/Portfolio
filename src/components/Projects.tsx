@@ -40,6 +40,7 @@ function Projects(){
                 </div>
             </>}
         </div>
+        <footer></footer>
         </>
     )
 }

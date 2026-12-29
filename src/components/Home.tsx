@@ -1,9 +1,11 @@
-import { useState, useEffect } from "react";
-import type { Skill, Portfolio } from "../types";
+import { useState, useEffect, useRef } from "react";
+import type { Skill, Portfolio, Contact } from "../types";
 import SkillCard from "./SkillCard";
+import Contacts from "./Contacts";
 
 function Home(){
     const [skills, setSkills] = useState<Skill[] | null>(null);
+    const [contact, setContact] = useState<Contact | null>(null);
     const [error, setError] = useState<string | null>(null);
     const [isDark, setIsDark] = useState(false);
     
@@ -17,6 +19,7 @@ function Home(){
                 if (!ignore){
                     let portfolioData:Portfolio = await response.json();
                     setSkills(portfolioData.skills);
+                    setContact(portfolioData.contact);
                 }
             }
             catch (error: any) {
@@ -49,7 +52,7 @@ function Home(){
                     <h2>About</h2>
                     <p>Hi! My name is Faiza Syed Rafi. I am a sophmore at Rutgers University majoring in Computer Science. I started learning about building acessible and responive website through Rutgers Blueprint and am continuing to grow and further my skills in frontend development. I hope to also begin learning more about and furthering skills in backend development as well! I am interested in learning how to build websites, apps, and deploying real-world projects, and learning more AI and how to use it efficently in today's world.</p>
                 </div>
-                <div className = "skills">
+                <div className = "skills" id = "skills">
                     <h2>Skills</h2>
                     <div className = "skill-container">
                         {error ? <p>{error}</p> : skills?.map((skill) => (
@@ -57,6 +60,8 @@ function Home(){
                         ))}
                     </div>
                 </div>
+                <Contacts linkedIn={contact?.linkedIn ?? ""} email={contact?.email ?? ""}/>
+                <footer></footer>
             </div>
         </>
     )
