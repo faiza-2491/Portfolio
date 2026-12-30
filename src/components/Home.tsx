@@ -55,8 +55,8 @@ function Home(){
                 <div className = "skills" id = "skills">
                     <h2>Skills</h2>
                     <div className = "skill-container">
-                        {error ? <p>{error}</p> : skills?.map((skill) => (
-                            <SkillCard name = {skill.name} description={skill.description}/>
+                        {error ? <p>{error}</p> : skills?.map((skill, i) => (
+                            <SkillCard key = {skill.name} name = {skill.name} description={skill.description} index = {i}/>
                         ))}
                     </div>
                 </div>

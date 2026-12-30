@@ -38,6 +38,7 @@ nav {
     box-shadow: 0.5rem 0.5rem 1rem rgb(137, 175, 175);
     position: sticky;
     top: 0;
+    z-index: 1;
 }
 ul {
     display: flex;
@@ -113,6 +114,7 @@ nav > ul > li > a {
 }
 
 .skill {
+    opacity: 0;
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -124,14 +126,32 @@ nav > ul > li > a {
     border: 2px solid var(--cardBorder);
     border-radius: 16px 16px 16px 16px;
     box-shadow: 0.4rem 0.4rem 0rem var(--cardShadow);
+    transition: translate 0.2s ease;
 }
-.skill:hover{
-    transform: translateY(-5px);
-    transition: transform 0.2s ease;
+.skill.slide{
+    /* adding in forwards makes sure the skill cards stay visible after animation has occured*/
+    animation: slideIn ease 0.8s forwards;
+    animation-delay: calc(var(--i)*0.15s);
+}
+@keyframes slideIn {
+    from{
+        opacity: 0;
+        transform: translateY(-40px);
+    }
+    to{
+        opacity: 1;
+        transform: translateY(0px)
+    }
+}
+/* animation-fill-mode(forwards) locks transform in place so transform can't be used
+so translate must be used instead and transition propert should be kept in .skill */
+.skill:hover, .skill.slide:hover{
+    translate: 0 -5px;
 }
 .skill > p{
     font-size: 0.9rem;
 }
+
 /*contact*/
 .contact{
     display: flex;
@@ -221,6 +241,9 @@ body.dark .header > button, body.dark .projects .project-grid > .project a{
     background-color: rgb(135, 237, 220);
     color: rgb(64, 113, 113);
     box-shadow: 0rem 0rem 1rem rgb(45, 74, 74);
+}
+body.dark .projects .project-grid > .project a{
+    box-shadow: 0.2rem 0.2rem 0.5rem rgb(51, 89, 89);
 }
 body.dark .about, body.dark .skills, body.dark .contact, .dark .projects{
     background-color: rgba(45, 97, 97, 0.926);

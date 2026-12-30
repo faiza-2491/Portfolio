@@ -1,7 +1,8 @@
 export interface Skill
 {
-    name: String;
+    name: string;
     description?: String;
+    index?: number;
 }
 export interface Project
 {

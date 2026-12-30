@@ -1,12 +1,13 @@
 import { BrowserRouter, Route, Routes, Link } from 'react-router'
 import { useEffect, useRef } from 'react'
-import { useLocation } from 'react-router'
+import { useLocation, useNavigate } from 'react-router'
 import Projects from './components/Projects'
 import Home from './components/Home'
 import './App.css'
 
 function App() {
   const { pathname, hash } = useLocation();
+  const navigate = useNavigate();
   // variable is used to make sure observer is not enabled when the user clicks to a section
   const scrollingAfterClick = useRef(false);
 
@@ -36,11 +37,11 @@ function App() {
     if (sections.length === 0) return;
 
     // callback function that changes the url of page while the user is scrolling between sections
-    function whileScrolling(entries){
+    function whileScrolling(entries: any){
       // if the page is scrolling down after user clicks link, don't manually change link
       if (scrollingAfterClick.current) return;
 
-      entries.forEach((entry) => {
+      entries.forEach((entry: any) => {
         // if where the user has scroll is "intsersecting" where the section is, obtain the hash (using elements id) and replace the url
         if (entry.isIntersecting){
           const newHash = `#${entry.target.id}`;
@@ -62,8 +63,12 @@ function App() {
     // the function checks the scrolling location of the user, if they are near the top, url updates
     function handleTopScroll(){
       if (scrollingAfterClick.current) return;
+      // the scrollbar is less then 150 px and there is a hash in the url
       if (window.scrollY < 150 && window.location.hash){
-        window.history.replaceState(null, "", `${pathname}`);
+        // useNavigate is used here because using window.history.replaceState when scrolling up doesn't update react-router as well
+        // so react router thinks that the hash is still there and so after scrolling up, when skills or contact me is clicked, the 
+        // page doesn't scrolle down. useNavigate updates react-router and so after scrolling up, skills and contact me links scroll down to their respective sections
+        navigate(pathname, { replace: true});
       }
     };
     window.addEventListener("scroll", handleTopScroll)
