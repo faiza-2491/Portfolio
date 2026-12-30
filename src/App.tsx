@@ -1,4 +1,4 @@
-import { BrowserRouter, Route, Routes, Link } from 'react-router'
+import { Route, Routes, Link } from 'react-router'
 import { useEffect, useRef } from 'react'
 import { useLocation, useNavigate } from 'react-router'
 import Projects from './components/Projects'
