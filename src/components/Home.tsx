@@ -1,4 +1,4 @@
-import { useState, useEffect, useRef } from "react";
+import { useState, useEffect } from "react";
 import type { Skill, Portfolio, Contact } from "../types";
 import SkillCard from "./SkillCard";
 import Contacts from "./Contacts";
