@@ -34,10 +34,16 @@ function Home(){
 
     // dark mode change
     useEffect(() => {
-        document.body.classList.toggle("dark");
+        if (isDark){
+            document.body.classList.add("dark");
+        }
+        else{
+            document.body.classList.remove("dark");
+        }
     }, [isDark])
 
-    function onClick(){
+    // 
+    function handleClick(){
         setIsDark(!isDark);
     }
 
@@ -46,7 +52,7 @@ function Home(){
             <div className = "home">
                 <div className = "header">
                     <h1>Welcome!</h1>
-                    <button onClick={onClick}>{isDark ? "Light" : "Dark"} Mode</button>
+                    <button onClick={handleClick}>{isDark ? "Light" : "Dark"} Mode</button>
                 </div>
                 <div className = "about">
                     <h2>About</h2>
