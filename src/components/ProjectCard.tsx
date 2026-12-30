@@ -1,11 +1,11 @@
 import type { Project } from "../types";
 
-function ProjectCard({name, description, github, site}:Project)
+function ProjectCard({name, description, github, site, index}:Project)
 {
     // make a href links have the appearance of buttons
     return (
         <>
-        <div className = "project">
+        <div className = "project" style={{"--i": index} as React.CSSProperties}>
             <h2>{name}</h2>
             <p>{description}</p>
             <div>

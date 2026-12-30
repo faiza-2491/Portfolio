@@ -6,10 +6,11 @@ export interface Skill
 }
 export interface Project
 {
-    name: String;
+    name: string;
     description: String;
     github: string;
     site: string;
+    index?: number;
 }
 export interface Contact {
     linkedIn: string;

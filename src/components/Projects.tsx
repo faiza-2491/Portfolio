@@ -34,8 +34,8 @@ function Projects(){
             <h1>My Projects</h1>
             {error ? <p>{error}</p>: <>
                 <div className = "project-grid">
-                    {projects?.map((project: Project) => (
-                        <ProjectCard name = {project.name} description = {project.description} github = {project.github} site = {project.site}/>
+                    {projects?.map((project: Project, index) => (
+                        <ProjectCard key = {project.name} name = {project.name} description = {project.description} github = {project.github} site = {project.site} index = {index}/>
                     ))}
                 </div>
             </>}
